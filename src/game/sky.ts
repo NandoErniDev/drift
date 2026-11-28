@@ -93,10 +93,10 @@ const SKY_FRAG = /* glsl */ `
     float n = fbm2(planeUv * 0.85 + vec2(uTime * 0.0035, 0.0));
     float detail = fbm2(planeUv * 2.4 - vec2(0.0, uTime * 0.005));
     float mask = smoothstep(0.60, 0.80, n * 0.8 + detail * 0.2) * band;
-    mask *= 0.28 + uCloudCover * 0.35;
-    vec3 cloud = mix(uHorizon * 0.55, vec3(0.82, 0.85, 0.85), 0.5);
+    mask *= 0.22 + uCloudCover * 0.3;
+    vec3 cloud = mix(uHorizon * 0.72, vec3(0.84, 0.87, 0.87), 0.28);
     cloud = mix(cloud, uSunColor, pow(max(dot(dir, uSunDir), 0.0), 3.0) * 0.3);
-    col = mix(col, cloud, mask * 0.55);
+    col = mix(col, cloud, mask * 0.45);
 
     // Haze near the horizon.
     col = mix(col, uHorizon, pow(1.0 - clamp(dir.y, 0.0, 1.0), 12.0) * 0.26);
@@ -169,8 +169,8 @@ export class Sky {
     const night = 1 - smoothstep(-0.16, 0.06, elevation);
     this.nightAmount = night;
 
-    const zenith = new THREE.Color(0x123f66).lerp(new THREE.Color(0x02050c), night);
-    zenith.lerp(new THREE.Color(0x2d6f96), smoothstep(0.25, 0.95, elevation) * 0.55);
+    const zenith = new THREE.Color(0x155079).lerp(new THREE.Color(0x02050c), night);
+    zenith.lerp(new THREE.Color(0x2f78a8), smoothstep(0.25, 0.95, elevation) * 0.6);
     const horizon = new THREE.Color(0x9fc3c6)
       .lerp(new THREE.Color(0xf0b285), golden)
       .lerp(new THREE.Color(0x0a1622), night);

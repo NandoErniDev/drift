@@ -57,7 +57,7 @@ export function loadSave(): SaveData | null {
       stoneProgress: Array.isArray(parsed.stoneProgress) ? parsed.stoneProgress : [],
       player: parsed.player ?? { x: -6, y: 2, z: 93, yaw: Math.PI },
       boat: parsed.boat ?? null,
-      timeOfDay: typeof parsed.timeOfDay === "number" ? parsed.timeOfDay : 0.26,
+      timeOfDay: typeof parsed.timeOfDay === "number" ? parsed.timeOfDay : 0.345,
       settings: { ...DEFAULT_SETTINGS, ...(parsed.settings ?? {}) },
       playtime: parsed.playtime ?? 0,
     };

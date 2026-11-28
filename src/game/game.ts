@@ -85,7 +85,7 @@ type Hooks = {
 
 const UNDERWATER_FOG = new THREE.Color(0x083f48);
 const SURFACE_FOG = new THREE.Color(0x9dc0c3);
-const SURFACE_FOG_DENSITY = 0.00115;
+const SURFACE_FOG_DENSITY = 0.0016;
 
 const GradeShader = {
   uniforms: {
@@ -354,7 +354,7 @@ export class DriftGame {
       stoneProgress: [],
       player: { x: this.player.position.x, y: this.player.position.y, z: this.player.position.z, yaw: 0 },
       boat: null,
-      timeOfDay: 0.3,
+      timeOfDay: 0.345,
       settings: { ...DEFAULT_SETTINGS },
       playtime: 0,
     };

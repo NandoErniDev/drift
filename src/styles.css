@@ -1067,7 +1067,7 @@ input[type="range"]::-webkit-slider-thumb {
 /* Toasts */
 .toasts {
   position: absolute;
-  top: 90px;
+  top: 132px;
   right: 26px;
   width: 330px;
   display: flex;

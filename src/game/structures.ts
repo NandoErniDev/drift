@@ -768,12 +768,18 @@ function buildSignpost(): THREE.Group {
   const base = terrainHeight(x, z);
   group.position.set(x, base, z);
   group.add(cyl(0.1, 0.13, 3.0, DARK_WOOD, 0, 1.5, 0, 6));
-  const label = new THREE.Mesh(
-    new THREE.PlaneGeometry(2.4, 1.2),
-    new THREE.MeshStandardMaterial({ map: makeLabelTexture("THE LANDING", "nothing here is yours"), roughness: 0.9, side: THREE.DoubleSide }),
-  );
-  label.position.set(0, 2.5, 0.08);
-  group.add(label);
+  const labelMat = new THREE.MeshStandardMaterial({
+    map: makeLabelTexture("THE LANDING", "nothing here is yours"),
+    roughness: 0.9,
+    side: THREE.DoubleSide,
+  });
+  const labelGeo = new THREE.PlaneGeometry(2.4, 1.2);
+  const label = new THREE.Mesh(labelGeo, labelMat);
+  label.position.set(0, 2.5, 0.07);
+  const labelBack = new THREE.Mesh(labelGeo, labelMat);
+  labelBack.rotation.y = Math.PI;
+  labelBack.position.set(0, 2.5, -0.07);
+  group.add(label, labelBack);
   const arm = box(2.0, 0.28, 0.1, WOOD, 1.0, 1.9, 0.08, 0);
   group.add(arm);
   const arrow = new THREE.Mesh(new THREE.ConeGeometry(0.28, 0.5, 4), WOOD);
