@@ -452,6 +452,9 @@ export class DriftGame {
     this.firstPerson = false;
     this.syncSaveFromWorld();
     this.restoreWorldState();
+    // Snap the camera to the player instead of easing in from the title orbit.
+    this.updateCamera(1);
+    this.updateSun();
     this.emitState(true);
     this.input.setEnabled(true);
     this.input.requestLock();

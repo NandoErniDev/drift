@@ -771,7 +771,6 @@ function buildSignpost(): THREE.Group {
   const labelMat = new THREE.MeshStandardMaterial({
     map: makeLabelTexture("THE LANDING", "nothing here is yours"),
     roughness: 0.9,
-    side: THREE.DoubleSide,
   });
   const labelGeo = new THREE.PlaneGeometry(2.4, 1.2);
   const label = new THREE.Mesh(labelGeo, labelMat);
