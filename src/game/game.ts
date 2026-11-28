@@ -283,8 +283,8 @@ export class DriftGame {
     this.spawned = true;
 
     // Boats, moored off the landing at a safe depth.
-    const skiffSpot = findWaterNear(-6, 106, 1.4, 26);
-    const sailSpot = findWaterNear(6, 118, 2.2, 40);
+    const skiffSpot = findWaterNear(-15, 114, 2.4, 20);
+    const sailSpot = findWaterNear(9, 127, 2.8, 26);
     this.boats.push(new Boat("skiff", skiffSpot.x, skiffSpot.z, Math.PI * 0.92));
     this.boats.push(new Boat("sailboat", sailSpot.x, sailSpot.z, Math.PI * 1.05));
     for (const boat of this.boats) {
@@ -440,8 +440,8 @@ export class DriftGame {
     this.cameraYaw = this.player.yaw;
     this.cameraPitch = -0.16;
 
-    const skiffSpot = findWaterNear(-6, 106, 1.4, 26);
-    const sailSpot = findWaterNear(6, 118, 2.2, 40);
+    const skiffSpot = findWaterNear(-15, 114, 2.4, 20);
+    const sailSpot = findWaterNear(9, 127, 2.8, 26);
     this.boats[0].resetTo(save?.boat?.x ?? skiffSpot.x, save?.boat?.z ?? skiffSpot.z, save?.boat?.heading ?? Math.PI * 0.92);
     this.boats[1].resetTo(sailSpot.x, sailSpot.z, Math.PI * 1.05);
     this.currentBoat = null;
