@@ -763,8 +763,8 @@ function buildHermitCamp(): THREE.Group {
 
 function buildSignpost(): THREE.Group {
   const group = new THREE.Group();
-  const x = -4;
-  const z = 90;
+  const x = -12.5;
+  const z = 92;
   const base = terrainHeight(x, z);
   group.position.set(x, base, z);
   group.add(cyl(0.1, 0.13, 3.0, DARK_WOOD, 0, 1.5, 0, 6));
